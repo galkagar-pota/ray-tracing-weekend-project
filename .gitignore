@@ -44,3 +44,4 @@ cmake-build-debug/
 *.ppm
 *.o
 .DS_Store
+main
