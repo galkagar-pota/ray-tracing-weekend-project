@@ -42,3 +42,5 @@
 cmake-build-debug/
 .idea/
 *.ppm
+*.o
+.DS_Store
