@@ -1,16 +1,41 @@
 #include <iostream>
 #include "vec3.h"
+#include "ray.h"
+
+using namespace gal;
+
+bool hit_sphere(const vec3& center, float radius, const ray& r) {
+    float a = dot(r.direction(), r.direction());
+    float b = 2.0f * dot(r.origin() - center, r.direction());
+    float c = dot(r.origin() - center , r.origin() - center) - radius * radius;
+    float discriminant = b * b - 4 * a * c;
+    return (discriminant > 0);
+}
+
+vec3 color(const ray& r) {
+    if (hit_sphere(vec3(0.0f , 0.0f , -1.0f) , 0.5f, r)) {
+        return vec3(1, 0, 0);
+    }
+    vec3 unit_direction = unit_vector(r.direction());
+    float t = 0.5f * (unit_direction.y() + 1.0);
+    return (1.0f-t)*vec3(1.0,1.0,1.0) + t *vec3(0.5, 0.7, 1.0);
+}
+
 
 int main() {
     int nx = 200;
     int ny = 100;
     std::cout << "P3\n" << nx << " " << ny << "\n255\n";
+    vec3 lower_left_corner = vec3(-2.0, -1.0, -1.0);
+    vec3 horizontal = vec3(4.0, 0.0, 0.0);
+    vec3 vertical = vec3(0.0, 2.0, 0.0);
+    vec3 origin = vec3(0.0, 0.0, 0.0);
     for (int j = ny - 1; j >= 0; j--) {
         for (int i = 0; i< nx ; i++) {
-            // float r = float(i)/float(nx);
-            // float g = float(j)/float(ny);
-            // float b = 0.2;
-            vec3 col(float(i) / float(nx) , float(j)/float(ny) , 0.2);
+            float u = float(i)/float(nx);
+            float v = float(j)/float(ny);
+            ray r(origin, lower_left_corner + u*horizontal + v*vertical);
+            vec3 col = color(r);
             int ir = int(255.99 * col[0]);
             int ig = int(255.99 * col[1]);
             int ib = int(255.99 * col[2]);

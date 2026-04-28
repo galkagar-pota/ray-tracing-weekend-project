@@ -4,4 +4,6 @@ project(ray_tracying)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(ray_tracying main.cpp
-        vec3.h)
+        vec3.h
+        ray.h
+        ray.cpp)
