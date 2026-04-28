@@ -4,20 +4,28 @@
 
 using namespace gal;
 
-bool hit_sphere(const vec3& center, float radius, const ray& r) {
+float hit_sphere(const vec3& center, float radius, const ray& r) {
     float a = dot(r.direction(), r.direction());
     float b = 2.0f * dot(r.origin() - center, r.direction());
     float c = dot(r.origin() - center , r.origin() - center) - radius * radius;
     float discriminant = b * b - 4 * a * c;
-    return (discriminant > 0);
+    if (discriminant < 0) {
+        return -1.0f;
+    }
+    else {
+        return (-b - sqrt(discriminant)) / (2.0f * a);
+    }
 }
 
 vec3 color(const ray& r) {
-    if (hit_sphere(vec3(0.0f , 0.0f , -1.0f) , 0.5f, r)) {
-        return vec3(1, 0, 0);
+    vec3 center = vec3(0.0f , 0.0f , -1.0f);
+    float t = hit_sphere(center , 0.5f, r);
+    if (t > 0.0f) {
+        vec3 N = unit_vector(r.point_at_param(t) - center);
+        return 0.5f * vec3(N.x() + 1 , N.y() + 1 , N.z() + 1);
     }
     vec3 unit_direction = unit_vector(r.direction());
-    float t = 0.5f * (unit_direction.y() + 1.0);
+    t = 0.5f * (unit_direction.y() + 1.0);
     return (1.0f-t)*vec3(1.0,1.0,1.0) + t *vec3(0.5, 0.7, 1.0);
 }
 
