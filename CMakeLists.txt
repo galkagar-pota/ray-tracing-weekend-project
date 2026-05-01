@@ -6,4 +6,6 @@ set(CMAKE_CXX_STANDARD 20)
 add_executable(ray_tracying main.cpp
         vec3.h
         ray.h
-        ray.cpp)
+        ray.cpp
+        hitable.h
+        sphere.h)
