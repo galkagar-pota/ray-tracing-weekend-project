@@ -11,7 +11,7 @@
 namespace gal {
     class vec3 {
     public:
-        vec3();
+        vec3() = default;
         vec3(double x, double y, double z) {
             e[0]=x , e[1]=y , e[2]=z;
         }

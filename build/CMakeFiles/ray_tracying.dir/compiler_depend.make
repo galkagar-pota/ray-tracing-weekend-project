@@ -958,7 +958,9 @@ CMakeFiles/ray_tracying.dir/main.cpp.o: /Users/xxgalthecoolxx/Desktop/C++persona
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/stdarg.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/stddef.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/stdint.h \
+  /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/hitable.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/ray.h \
+  /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/sphere.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/vec3.h
 
 CMakeFiles/ray_tracying.dir/ray.cpp.o: /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/ray.cpp
@@ -967,6 +969,10 @@ CMakeFiles/ray_tracying.dir/ray.cpp.o: /Users/xxgalthecoolxx/Desktop/C++personal
 /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/ray.cpp:
 
 /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/vec3.h:
+
+/Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/sphere.h:
+
+/Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/hitable.h:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/limits.h:
 

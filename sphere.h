@@ -12,12 +12,12 @@
         sphere() : center(gal::vec3(0, 0, 0)), radius(0) {}
         sphere(gal::vec3 cen, float r) : center(cen), radius(r) {};
         virtual bool hit(const gal::ray& r, float t_min, float t_max, hit_record& rec) const;
-        gal::vec3& center;
+        gal::vec3 center;
         float radius;
 };
 
-inline bool sphere::hit(const gal::ray& r, float min_t, float max_t , hit_record& rec) const {
-    gal::vec3 oc = r.origin - center;
+inline bool sphere::hit(const gal::ray& r, float t_min, float t_max , hit_record& rec) const {
+    gal::vec3 oc = r.origin() - center;
     float a = dot(r.direction(), r.direction());
     float b = dot(oc, r.direction());
     float c = dot(oc , oc) - radius * radius;
@@ -55,7 +55,7 @@ bool hitable_list::hit(const gal::ray& r , float t_min, float t_max, hit_record&
     bool hit_anything = false;
     float closest_so_far = t_max;
     for (int i = 0 ; i < list_size ; i++) {
-        if (list[i]->hit(r, t_min, t_max, temp_rec)) {
+        if (list[i]->hit(r, t_min, closest_so_far, temp_rec)) {
             hit_anything = true;
             closest_so_far = temp_rec.t;
             rec = temp_rec;
