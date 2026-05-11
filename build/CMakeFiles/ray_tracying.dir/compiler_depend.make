@@ -958,7 +958,10 @@ CMakeFiles/ray_tracying.dir/main.cpp.o: /Users/xxgalthecoolxx/Desktop/C++persona
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/stdarg.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/stddef.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/stdint.h \
+  /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/camera.h \
+  /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/color.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/hitable.h \
+  /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/interval.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/ray.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/sphere.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/vec3.h
@@ -973,6 +976,8 @@ CMakeFiles/ray_tracying.dir/ray.cpp.o: /Users/xxgalthecoolxx/Desktop/C++personal
 /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/sphere.h:
 
 /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/hitable.h:
+
+/Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/color.h:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/16/include/limits.h:
 
@@ -2124,6 +2129,8 @@ CMakeFiles/ray_tracying.dir/ray.cpp.o: /Users/xxgalthecoolxx/Desktop/C++personal
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__bit/bit_ceil.h:
 
+/Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/camera.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/movable.h:
@@ -2297,6 +2304,8 @@ CMakeFiles/ray_tracying.dir/ray.cpp.o: /Users/xxgalthecoolxx/Desktop/C++personal
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/partition_copy.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/derived_from.h:
+
+/Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/interval.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/system_clock.h:
 

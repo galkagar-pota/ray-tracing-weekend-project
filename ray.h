@@ -9,33 +9,16 @@ namespace gal {
     class ray {
     public:
         ray() = default;
-        ray(const vec3& origin, const vec3& direction) : A(origin), B(direction) {};
-        vec3 origin() const { return A; }
-        vec3 direction() const { return B; }
-        vec3 point_at_param(const float t) const {
-            return A + t*B;
+        ray(const vec3& origin, const vec3& direction) : orig(origin), dir(direction) {};
+        point3 origin() const { return orig; }
+        vec3 direction() const { return dir; }
+        point3 point_at_param(const float t) const {
+            return orig + t*dir;
         }
     private:
-        vec3 A;
-        vec3 B;
+        point3 orig;
+        vec3 dir;
     };
-
-    class camera {
-        public:
-        camera() {
-            lower_left_corner = vec3(-2.0, -1.0, -1.0);
-            horizontal = vec3(4.0, 0.0, 0.0);
-            vertical = vec3(0.0, 2.0, 0.0);
-            origin = vec3(0.0, 0.0, 0.0);
-        }
-        ray get_ray(float u, float v) const {
-            return ray(origin, lower_left_corner + u*horizontal + v*vertical - origin);
-        }
-        vec3 origin;
-        vec3 lower_left_corner;
-        vec3 horizontal;
-        vec3 vertical;
-        };
     }
 
 

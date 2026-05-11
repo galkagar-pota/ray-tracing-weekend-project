@@ -12,7 +12,7 @@ namespace gal {
     class vec3 {
     public:
         vec3() = default;
-        vec3(double x, double y, double z) {
+        vec3(float x, float y, float z) {
             e[0]=x , e[1]=y , e[2]=z;
         }
         inline float x() const { return e[0]; }
@@ -43,6 +43,7 @@ namespace gal {
         inline float squared_length() const {
             return e[0] * e[0] + e[1] * e[1] + e[2] * e[2];  }
         inline void make_unit();
+        inline vec3 refelct(const vec3& v, const vec3& n) const;
 
     private:
         float e[3];
@@ -147,5 +148,33 @@ namespace gal {
     inline vec3 cross(const vec3& u, const vec3& v) {
         return vec3(u[1]*v[2] - u[2]*v[1], u[0]*v[2] - u[2]*v[0], u[0]*v[1] - u[1]*v[0]);
     }
+
+    inline vec3 random_in_unit_sphere() {
+        vec3 p;
+        do {
+            p = 2.0*gal::vec3(drand48(), drand48(), drand48()) - gal::vec3(1, 1, 1);
+        } while (p.squared_length() >= 1.0f);
+        return p;
+    }
+
+    inline vec3 random_unit_vector() {
+        return unit_vector(random_in_unit_sphere());
+    }
+
+    inline vec3 random_in_hemisphere(const vec3& normal) {
+        vec3 on_unit_sphere = random_unit_vector();
+        if (dot(on_unit_sphere, normal) > 0.0f) {
+            return on_unit_sphere;
+        }
+        else {
+            return -on_unit_sphere;
+        }
+    }
+
+    inline vec3 reflect(const vec3& v, const vec3& n) {
+        return v - 2.0f * dot (v, n) * n;
+    }
+    using color = vec3;
+    using point3 = vec3;
 }
 #endif //RAY_TRACYING_VEC_H

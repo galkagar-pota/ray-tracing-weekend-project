@@ -8,4 +8,8 @@ add_executable(ray_tracying main.cpp
         ray.h
         ray.cpp
         hitable.h
-        sphere.h)
+        sphere.h
+        material.h
+        interval.h
+        color.h
+        camera.h)
