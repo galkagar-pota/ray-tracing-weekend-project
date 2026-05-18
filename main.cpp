@@ -16,8 +16,8 @@ int main() {
     auto mat_ground = std::make_shared<lambertian>(color(0.5,0.5,0.5));
     auto mat_center = std::make_shared<lambertian>(color(0.7,0.2,0.1));
     auto mat_left = std::make_shared<metal>(color(0.2,0.7,0.1) , 0.7);
-    auto mat_right = std::make_shared<metal>(color(0.1,0.2,0.7), 0.3);
-
+    // auto mat_right = std::make_shared<metal>(color(0.1,0.2,0.7), 0.3);
+    auto mat_right = std::make_shared<dielectic>(1);
 
     hitable_list world;
     world.add(std::make_shared<sphere>(point3(-1.0,0,-1.0) , 0.5f, mat_left));

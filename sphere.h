@@ -25,26 +25,23 @@ inline bool sphere::hit(const gal::ray& r, interval ray_t , hit_record& rec) con
     float a = dot(r.direction(), r.direction());
     float b = dot(oc, r.direction());
     float c = dot(oc , oc) - radius * radius;
+
     float discriminant = b * b - a * c;
-    if (discriminant > 0) {
-        float temp = (-b - sqrt(discriminant)) / a;
-        if (ray_t.surrounds(temp)) {
-            rec.t = temp;
-            rec.p = r.point_at_param(rec.t);
-            rec.normal = (rec.p - center) / radius;
-            rec.mat_ptr = mat_ptr;
-            return true;
-        }
-        temp = (-b + sqrt(b*b - a*c)) / a;
-        if (ray_t. contains(temp)) {
-            rec.t = temp;
-            rec.p = r.point_at_param(rec.t);
-            rec.normal = (rec.p - center) / radius;
-            rec.mat_ptr = mat_ptr;
-            return true;
+    if (discriminant <0 ) return false;
+    float root = (-b - sqrt(discriminant)) / a;
+    if (!ray_t.surrounds(root)) {
+        root = (-b + sqrt(discriminant)) / a;
+        if (!ray_t.surrounds(root)) {
+            return false;
         }
     }
-    return false;
+    rec.t = root;
+    rec.p = r.point_at_param(root);
+    gal::vec3 normal = (rec.p - center) / radius;
+    rec.set_front_face(r , normal);
+
+    rec.mat_ptr = mat_ptr;
+    return true;
 }
 
 class hitable_list : public hitable {

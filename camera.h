@@ -75,7 +75,7 @@ private:
         if (depth == 0) {
             return gal::color(1, 1, 1 );
         }
-        if (world.hit(r, interval(0.001f, INFINITY), rec)) {
+        if (world.hit(r, interval(0.001f, INFINITY), rec)) { // 0.001 for shadow acne problem
             gal::ray ray_scattered;
             gal::color attenuation;
             if (rec.mat_ptr->scatter(r , rec, attenuation, ray_scattered)) {

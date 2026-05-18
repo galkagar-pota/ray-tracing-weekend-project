@@ -16,6 +16,12 @@ class hit_record {
         gal::vec3 p;
         gal::vec3 normal;
         std::shared_ptr<material> mat_ptr;
+        bool front_face;
+
+        void set_front_face(const gal::ray& r, const gal::vec3& out_ward_normal) {
+            front_face = dot(r.direction(), out_ward_normal) < 0;
+            normal = front_face ? out_ward_normal : -out_ward_normal;
+        }
 };
 
 class hitable {
