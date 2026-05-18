@@ -962,6 +962,7 @@ CMakeFiles/ray_tracying.dir/main.cpp.o: /Users/xxgalthecoolxx/Desktop/C++persona
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/color.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/hitable.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/interval.h \
+  /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/material.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/ray.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/sphere.h \
   /Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/vec3.h
@@ -2832,6 +2833,8 @@ CMakeFiles/ray_tracying.dir/ray.cpp.o: /Users/xxgalthecoolxx/Desktop/C++personal
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/pointer_traits.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/remove_copy_if.h:
+
+/Users/xxgalthecoolxx/Desktop/C++personal/ray_tracing/material.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/is_enum.h:
 

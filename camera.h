@@ -76,12 +76,17 @@ private:
             return gal::color(1, 1, 1 );
         }
         if (world.hit(r, interval(0.001f, INFINITY), rec)) {
-
-             return rec.attenuation * ray_color(rec.scattered , world, depth - 1);
+            gal::ray ray_scattered;
+            gal::color attenuation;
+            if (rec.mat_ptr->scatter(r , rec, attenuation, ray_scattered)) {
+                return attenuation * ray_color(ray_scattered , world, depth - 1);
+            } else {
+                return {0, 0, 0};
+            }
         }
         gal::vec3 unit_dir = unit_vector(r.direction());
-        float t = 0.5 * (unit_dir.y() + 1);
-        return (1.0-t)* gal::color(1.0,1.0,1.0) + t * gal::color(0.5, 0.7, 1.0);
+        float t = 0.5f * (unit_dir.y() + 1);
+        return (1.0f-t)* gal::color(1.0,1.0,1.0) + t * gal::color(0.5, 0.7, 1.0);
     }
 };
 

@@ -15,9 +15,7 @@ class hit_record {
         float t;
         gal::vec3 p;
         gal::vec3 normal;
-        gal::color attenuation;
-        gal::ray scattered;
-        material* mat_ptr;
+        std::shared_ptr<material> mat_ptr;
 };
 
 class hitable {

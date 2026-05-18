@@ -5,17 +5,19 @@
 #ifndef RAY_TRACYING_SPHERE_H
 #define RAY_TRACYING_SPHERE_H
 
-#include "hitable.h"
+#include <utility>
 
-    class sphere: public hitable {
+#include "hitable.h"
+#include "material.h"
+
+class sphere: public hitable {
     public:
-        sphere() : center(gal::vec3(0, 0, 0)), radius(0) , albedo(gal::vec3(0, 0, 0)) , metal(false) {}
-        sphere(gal::vec3 cen, float r, gal::color albedo, bool metal) : center(cen), radius(r), albedo(albedo) , metal(metal) {};
+        sphere() : center(gal::vec3(0, 0, 0)), radius(0) {}
+        sphere(gal::vec3 cen, float r, std::shared_ptr<material>mat) : center(cen), radius(r), mat_ptr(std::move(mat)) {};
         virtual bool hit(const gal::ray& r, interval ray_t, hit_record& rec) const;
         gal::vec3 center;
         float radius;
-        gal::color albedo;
-        bool metal;
+        std::shared_ptr<material> mat_ptr;
 };
 
 inline bool sphere::hit(const gal::ray& r, interval ray_t , hit_record& rec) const {
@@ -30,14 +32,7 @@ inline bool sphere::hit(const gal::ray& r, interval ray_t , hit_record& rec) con
             rec.t = temp;
             rec.p = r.point_at_param(rec.t);
             rec.normal = (rec.p - center) / radius;
-            rec.attenuation = albedo;
-            gal::vec3 direction{};
-            if (metal) {
-                direction = reflect(r.direction(), rec.normal);
-            } else {
-                direction = rec.normal + gal::random_in_unit_sphere();
-            }
-            rec.scattered = gal::ray(rec.p , direction);
+            rec.mat_ptr = mat_ptr;
             return true;
         }
         temp = (-b + sqrt(b*b - a*c)) / a;
@@ -45,14 +40,7 @@ inline bool sphere::hit(const gal::ray& r, interval ray_t , hit_record& rec) con
             rec.t = temp;
             rec.p = r.point_at_param(rec.t);
             rec.normal = (rec.p - center) / radius;
-            rec.attenuation = albedo;
-            gal::vec3 direction{};
-            if (metal) {
-                direction = reflect(r.direction(), rec.normal);
-            } else {
-                direction = rec.normal + gal::random_in_unit_sphere();
-            }
-            rec.scattered = gal::ray(rec.p , direction);
+            rec.mat_ptr = mat_ptr;
             return true;
         }
     }
