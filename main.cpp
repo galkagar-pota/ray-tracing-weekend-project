@@ -17,7 +17,7 @@ int main() {
     auto mat_center = std::make_shared<lambertian>(color(0.7,0.2,0.1));
     auto mat_left = std::make_shared<metal>(color(0.2,0.7,0.1) , 0.7);
     // auto mat_right = std::make_shared<metal>(color(0.1,0.2,0.7), 0.3);
-    auto mat_right = std::make_shared<dielectic>(1);
+    auto mat_right = std::make_shared<dielectic>(1.5);
 
     hitable_list world;
     world.add(std::make_shared<sphere>(point3(-1.0,0,-1.0) , 0.5f, mat_left));
@@ -27,7 +27,7 @@ int main() {
     camera cam;
 
     cam.aspect_ratio = 16.0 / 9.0;
-    cam.image_width = 400;
+    cam.image_width = 1600;
 
     cam.render(world);
 

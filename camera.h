@@ -15,7 +15,7 @@ class camera {
 public:
     double aspect_ratio = 1.0;
     double image_width = 100;
-    int max_depth = 10;
+    int max_depth = 50;
 
 
     void render(const hitable_list& world) {
