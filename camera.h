@@ -9,14 +9,15 @@
 #include "hitable.h"
 #include "sphere.h"
 
-
-
 class camera {
 public:
     double aspect_ratio = 1.0;
     double image_width = 100;
     int max_depth = 50;
-
+    float vfov = 90.0f;
+    gal::point3 lookfrom;
+    gal::point3 lookat;
+    gal::point3 vup;
 
     void render(const hitable_list& world) {
         initialize();
@@ -42,22 +43,29 @@ private:
     gal::point3 pixel00_loc;
     gal::vec3 pixel_delta_u;
     gal::vec3 pixel_delta_v;
+    gal::vec3 w, v, u;
 
     void initialize() {
         // Calculate the image height, and ensure that it's at least 1.
         image_height = static_cast<int>(image_width / aspect_ratio);
         image_height = (image_height < 1) ? 1 : image_height;
 
-        center = gal::point3(0, 0, 0); // Camera center
+        center = lookfrom; // Camera center
 
         // Determine viewport dimensions.
-        auto focal_length = 1.0;
-        auto viewport_height = 2.0;
-        auto viewport_width = viewport_height * (static_cast<double>(image_width)/image_height);
+        float focal_length = (lookfrom - lookat).length();
+        float theta = vfov * M_PI / 180;
+        float h = tan(theta/2);
+        float viewport_height =h * 2.0f * focal_length;
 
+        w= unit_vector(lookfrom - lookat);
+        u= unit_vector(cross(vup, w));
+        v= cross(w,u);
+
+        auto viewport_width = viewport_height * (static_cast<double>(image_width)/image_height);
         // Calculate the vectors across the horizontal and down the vertical viewport edges.
-        auto viewport_u = gal::vec3(viewport_width, 0, 0);
-        auto viewport_v = gal::vec3(0, -viewport_height, 0);
+        auto viewport_u = viewport_width * u;
+        auto viewport_v = viewport_height * -v;
 
         // Calculate the horizontal and vertical delta vectors from pixel to pixel.
         pixel_delta_u = viewport_u / image_width;
@@ -65,7 +73,7 @@ private:
 
         // Calculate the location of the upper left pixel.
         auto viewport_upper_left = center
-                                 - gal::vec3(0, 0, focal_length)
+                                 - (focal_length * w)
                                  - viewport_u/2 - viewport_v/2;
         pixel00_loc = viewport_upper_left + 0.5 * (pixel_delta_u + pixel_delta_v);
     }
@@ -73,7 +81,7 @@ private:
     gal::color ray_color(const gal::ray& r, const hitable_list& world, int depth) {
         hit_record rec{};
         if (depth == 0) {
-            return gal::color(1, 1, 1 );
+            return gal::color(0, 0, 0 );
         }
         if (world.hit(r, interval(0.001f, INFINITY), rec)) { // 0.001 for shadow acne problem
             gal::ray ray_scattered;
