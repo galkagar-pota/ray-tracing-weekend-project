@@ -61,8 +61,8 @@ public:
     bool scatter(const gal::ray& r_in , const hit_record& hit_rec, gal::color& attenuation, gal::ray& scattered) const override {
         gal::vec3 unit_dir = unit_vector(r_in.direction());
         float refraction_ratio = hit_rec.front_face ? 1.f / refraction_index: refraction_index ;
-        float reflect_prob = 1.0;
-        float cos_theta = dot(unit_dir, hit_rec.normal);
+        float reflect_prob = 1.0f;
+        float cos_theta = std::fmin(dot(-unit_dir, hit_rec.normal), 1.0f);
         float sin_theta = sqrt(1.0 - cos_theta * cos_theta);
         bool cannot_refract = (refraction_ratio * sin_theta) > 1.0;
         gal::vec3 direction;

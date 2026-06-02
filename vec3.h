@@ -8,6 +8,7 @@
 #include <iostream>
 #include <math.h>
 #include <stdlib.h>
+#include <random>
 namespace gal {
     class vec3 {
     public:
@@ -56,7 +57,7 @@ namespace gal {
     }
 
     inline std::istream& operator>>(std::istream& is, vec3& v) {
-        is >> v[1] >> v[2] >> v[3];
+        is >> v[0] >> v[1] >> v[2];
         return is;
     }
 
@@ -80,7 +81,7 @@ namespace gal {
     }
 
     inline vec3& vec3::operator*=(const vec3& other) {
-        e[0] += other.e[0], e[1] += other.e[1], e[2] += other.e[2];
+        e[0] *= other.e[0], e[1] *= other.e[1], e[2] *= other.e[2];
         return *this;
     }
 
@@ -133,10 +134,6 @@ namespace gal {
         return vec3(k*e[0], k*e[1], k*e[2]);
     }
 
-    inline vec3 operator/(const float t, const vec3& v) {
-        return vec3(t/v[0], t/v[1]/v[2], t/v[2]/v[3]);
-    }
-
     inline vec3 unit_vector(const vec3 v) {
         return v / v.length();
     }
@@ -164,6 +161,14 @@ namespace gal {
 
     inline vec3 random_unit_vector() {
         return unit_vector(random_in_unit_sphere());
+    }
+
+    inline vec3 random_unit_disc() {
+        vec3 p;
+        do {
+            p = 2.0f*vec3(drand48(), drand48(), 0) - vec3(1.0f, 1.0f, 0.0f);
+        } while (p.squared_length() >= 1.0f);
+        return p;
     }
 
     inline vec3 random_in_hemisphere(const vec3& normal) {
