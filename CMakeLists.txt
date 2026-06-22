@@ -13,4 +13,5 @@ add_executable(ray_tracying main.cpp
         interval.h
         color.h
         camera.h
-        utillity.h)
+        utility.h
+        framebuffer.h)

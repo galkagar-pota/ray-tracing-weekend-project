@@ -186,7 +186,7 @@ namespace gal {
     }
 
     inline vec3 refract(const vec3& uv, const vec3& n, float etai_over_etat) {
-        auto cos_theta = fmin(dot(uv, n), 1.0f);
+        auto cos_theta = fmin(dot(-uv, n), 1.0f);
         vec3 r_out_prep = etai_over_etat * (uv + cos_theta * n);
         vec3 r_out_parallel = -sqrt(fabs(1.0f - r_out_prep.squared_length()))*n;
         return r_out_prep + r_out_parallel;

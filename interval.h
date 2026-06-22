@@ -5,7 +5,7 @@
 #ifndef RAY_TRACYING_INTERVAL_H
 #define RAY_TRACYING_INTERVAL_H
 #include <limits>
-double inf = std::numeric_limits<double>::infinity();
+inline const double inf = std::numeric_limits<double>::infinity();
 
 class interval {
     public:

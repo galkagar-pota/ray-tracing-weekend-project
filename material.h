@@ -54,9 +54,9 @@ float schlick(float cosine, float ref_idx) {
     return r0 + (1 - r0) * pow((1 - cosine), 5);
 }
 
-class dielectic : public material {
+class dielectric : public material {
 public:
-    dielectic(const float refraction_index) : refraction_index(refraction_index) {}
+    dielectric(const float refraction_index) : refraction_index(refraction_index) {}
 
     bool scatter(const gal::ray& r_in , const hit_record& hit_rec, gal::color& attenuation, gal::ray& scattered) const override {
         gal::vec3 unit_dir = unit_vector(r_in.direction());

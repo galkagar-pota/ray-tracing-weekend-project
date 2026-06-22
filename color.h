@@ -9,16 +9,17 @@
 #include "interval.h"
 #include <iostream>
 
-inline float linear_to_gemma(float comp) {
+inline float linear_to_gamma(float comp) {
     return sqrt(comp);
 }
 
 void write_color(std::ostream& out, gal::color color_pixel) {
     static const interval intensity(0.000f, 0.999f);
 
-    out << static_cast<int>(256 * intensity.clamp(linear_to_gemma(color_pixel.x()))) << ' '
-        << static_cast<int>(256 * intensity.clamp(linear_to_gemma(color_pixel.y()))) << ' '
-        << static_cast<int>(256 * intensity.clamp(linear_to_gemma(color_pixel.z()))) << '\n';
+    out << static_cast<int>(256 * intensity.clamp(linear_to_gamma(color_pixel.x()))) << ' '
+        << static_cast<int>(256 * intensity.clamp(linear_to_gamma(color_pixel.y()))) << ' '
+        << static_cast<int>(256 * intensity.clamp(linear_to_gamma(color_pixel.z()))) << '\n';
 }
+
 
 #endif //RAY_TRACYING_COLOR_H
